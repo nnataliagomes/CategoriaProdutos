@@ -56,7 +56,6 @@
             label1.Size = new Size(121, 15);
             label1.TabIndex = 0;
             label1.Text = "NOME DO PRODUTO:";
-            label1.Click += label1_Click;
             // 
             // label2
             // 
@@ -141,6 +140,7 @@
             // 
             // picImagemProduto
             // 
+            picImagemProduto.BackColor = SystemColors.ScrollBar;
             picImagemProduto.Location = new Point(533, 36);
             picImagemProduto.Name = "picImagemProduto";
             picImagemProduto.Size = new Size(255, 197);
@@ -168,20 +168,26 @@
             // 
             // btnSalvar
             // 
+            btnSalvar.BackColor = SystemColors.Highlight;
+            btnSalvar.Font = new Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            btnSalvar.ForeColor = SystemColors.ButtonHighlight;
             btnSalvar.Location = new Point(16, 403);
             btnSalvar.Name = "btnSalvar";
             btnSalvar.Size = new Size(152, 35);
             btnSalvar.TabIndex = 12;
             btnSalvar.Text = "SALVAR";
-            btnSalvar.UseVisualStyleBackColor = true;
+            btnSalvar.UseVisualStyleBackColor = false;
+            btnSalvar.Click += btnSalvar_Click;
             // 
             // cmbCategoria
             // 
+            cmbCategoria.DropDownStyle = ComboBoxStyle.DropDownList;
             cmbCategoria.FormattingEnabled = true;
             cmbCategoria.Location = new Point(16, 117);
             cmbCategoria.Name = "cmbCategoria";
             cmbCategoria.Size = new Size(268, 23);
             cmbCategoria.TabIndex = 13;
+            cmbCategoria.SelectedIndexChanged += cmbCategoria_SelectedIndexChanged;
             // 
             // fDialogImgProduto
             // 
@@ -207,6 +213,7 @@
             Controls.Add(label1);
             Name = "Form1";
             Text = "Form1";
+            Load += Form1_Load;
             groupBox1.ResumeLayout(false);
             groupBox1.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)picImagemProduto).EndInit();

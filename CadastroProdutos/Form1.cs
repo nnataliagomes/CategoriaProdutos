@@ -1,3 +1,5 @@
+using CadastroDeProdutos.Backend.Model;
+
 namespace CadastroProdutos
 {
     public partial class Form1 : Form
@@ -8,10 +10,6 @@ namespace CadastroProdutos
             picImagemProduto.Click += btnSelecionarArquivo_Click;
         }
 
-        private void label1_Click(object sender, EventArgs e)
-        {
-
-        }
 
         private void btnSelecionarArquivo_Click(object? sender, EventArgs e)
         {
@@ -29,6 +27,55 @@ namespace CadastroProdutos
 
                 // Adiciona a imagem no picturebox
                 picImagemProduto.Image = System.Drawing.Image.FromFile(caminhoArquivo);
+            }
+        }
+
+        private void Form1_Load(object sender, EventArgs e)
+        {
+            cmbCategoria.DataSource = Categoria.ListarCategorias();
+            cmbCategoria.DisplayMember = "Nome";
+            cmbCategoria.ValueMember = "Id";
+            cmbCategoria.SelectedIndex = -1;
+            rbAtivado.Checked = true;
+        }
+
+        private void cmbCategoria_SelectedIndexChanged(object sender, EventArgs e)
+        {
+
+        }
+
+        private void btnSalvar_Click(object sender, EventArgs e)
+        {
+            //validação antes
+
+            string  nomeProduto = txtNomeProduto.Text;
+            int     categoriaId = Convert.ToInt32(cmbCategoria.SelectedValue);
+            decimal preco = Convert.ToDecimal(txtPreco.Text);
+            int quantidade = Convert.ToInt32(txtQuantidade.Text);
+
+            //recuperando o radiobutton selecionado o método hard:
+
+            bool situacao = rbAtivado.Checked;
+
+            MessageBox.Show(fDialogImgProduto.FileName);
+            
+            //recuperando o bytes da imagem
+            byte[] imagemBlob = File.ReadAllBytes(fDialogImgProduto.FileName);
+
+            //recuperando url da imagem
+            string? strImagem = fDialogImgProduto.FileName;
+            MessageBox.Show(strImagem);
+
+
+
+            Produto novoProduto = new Produto(
+                nomeProduto, categoriaId, preco, quantidade, situacao, strImagem, imagemBlob, ""
+
+                );
+
+            if(Produto.CadastrarProduto(novoProduto) > 0)
+            {
+                MessageBox.Show("Produto cadastrado com sucesso.");
             }
         }
     }
